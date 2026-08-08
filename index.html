@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apogee</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <main class="console">
+      <section class="top">
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="greeting" id="greeting">SYSTEMS ONLINE</div>
+      </section>
+      <section class="cmd">
+        <form id="cmd-form" autocomplete="off">
+          <span class="prompt">&gt;</span>
+          <input
+            id="cmd-input"
+            type="text"
+            placeholder="Type a command or search…  (help)"
+            autofocus
+          />
+        </form>
+        <div class="history" id="history"></div>
+      </section>
+      <section class="widgets">
+        <div class="widget">
+          <h3>ISS, International Space Station</h3>
+          <div class="map"><div class="iss-dot" id="iss-dot"></div></div>
+          <dl class="readout">
+            <div>
+              <dt>LAT</dt>
+              <dd id="iss-lat">—</dd>
+            </div>
+            <div>
+              <dt>LON</dt>
+              <dd id="iss-lon">—</dd>
+            </div>
+            <div>
+              <dt>ALT</dt>
+              <dd id="iss-alt">—</dd>
+            </div>
+            <div>
+              <dt>VEL</dt>
+              <dd id="iss-vel">—</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="widget apod">
+          <h3>NASA, Astronomy Picture of the Day</h3>
+          <p class="apod-title" id="apod-title">Loading…</p>
+          <p class="apod-date" id="apod-date"></p>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
