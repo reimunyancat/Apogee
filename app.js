@@ -86,3 +86,25 @@ form.addEventListener("submit", (e) => {
   localStorage.setItem(HKEY, JSON.stringify(list.slice(0, 6)));
   window.location.href = url;
 });
+
+const dot = document.getElementById("iss-dot");
+async function updateISS() {
+  try {
+    const res = await fetch("https://api.wheretheiss.at/v1/satellites/25544");
+    const d = await res.json();
+    document.getElementById("iss-lat").textContent =
+      `${d.latitude.toFixed(2)}°`;
+    document.getElementById("iss-lon").textContent =
+      `${d.longitude.toFixed(2)}°`;
+    document.getElementById("iss-alt").textContent =
+      `${Math.round(d.altitude)} km`;
+    document.getElementById("iss-vel").textContent =
+      `${Math.round(d.velocity)} km/h`;
+    dot.style.left = `${((d.longitude + 180) / 360) * 100}%`;
+    dot.style.top = `${((90 - d.latitude) / 180) * 100}%`;
+  } catch (e) {
+    console.warn("ISS fetch failed", e);
+  }
+}
+updateISS();
+setInterval(updateISS, 5000);
