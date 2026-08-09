@@ -9,7 +9,7 @@ body {
 }
 body {
   font-family: monospace;
-  background: #000;
+  background: #000 center/cover no-repeat fixed;
   color: #fff;
 }
 .overlay {
@@ -141,9 +141,4 @@ body {
   .clock {
     font-size: 40px;
   }
-}
-body {
-  font-family: monospace;
-  background: #000 center/cover no-repeat fixed;
-  color: #fff;
 }
