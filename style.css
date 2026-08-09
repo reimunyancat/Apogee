@@ -142,3 +142,8 @@ body {
     font-size: 40px;
   }
 }
+body {
+  font-family: monospace;
+  background: #000 center/cover no-repeat fixed;
+  color: #fff;
+}

@@ -1,3 +1,4 @@
+const NASA_KEY = "DEMO_KEY";
 const clockEl = document.getElementById("clock");
 const greetEl = document.getElementById("greeting");
 const pad = (n) => String(n).padStart(2, "0");
@@ -108,3 +109,31 @@ async function updateISS() {
 }
 updateISS();
 setInterval(updateISS, 5000);
+
+const APKEY = "mc_apod";
+async function loadAPOD() {
+  const today = new Date().toISOString().slice(0, 10);
+  let data;
+  try {
+    const cached = JSON.parse(localStorage.getItem(APKEY) || "null");
+    if (cached && cached.date === today) {
+      data = cached;
+    } else {
+      const url =
+        "https://api.nasa.gov/planetary/apod?api_key=" +
+        NASA_KEY +
+        "&thumbs=true";
+      const res = await fetch(url);
+      data = await res.json();
+      localStorage.setItem(APKEY, JSON.stringify(data));
+    }
+  } catch (e) {
+    document.getElementById("apod-title").textContent = "Could not load APOD";
+    return;
+  }
+  const img = data.media_type === "image" ? data.url : data.thumbnail_url || "";
+  if (img) document.body.style.backgroundImage = `url('` + img + `')`;
+  document.getElementById("apod-title").textContent = data.title || "";
+  document.getElementById("apod-date").textContent = data.date || "";
+}
+loadAPOD();
