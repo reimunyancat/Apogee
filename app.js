@@ -1,4 +1,9 @@
-const NASA_KEY = "DEMO_KEY";
+const keyParam = new URLSearchParams(location.search).get("key");
+if (keyParam) {
+  localStorage.setItem("mc_nasa_key", keyParam);
+  history.replaceState(null, "", location.pathname);
+}
+const NASA_KEY = localStorage.getItem("mc_nasa_key") || "DEMO_KEY";
 const clockEl = document.getElementById("clock");
 const greetEl = document.getElementById("greeting");
 const pad = (n) => String(n).padStart(2, "0");
